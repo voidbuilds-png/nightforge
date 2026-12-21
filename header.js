@@ -16,7 +16,10 @@ const activeNav = currentPage === 'subscriptions.html' ? 'subscriptions'
   : currentPage === 'index.html' ? ((location.hash === '#packs' || location.hash === '#searchInput') ? 'packs' : location.hash === '#updates' ? 'updates' : location.hash === '#about' ? 'about' : 'home')
   : '';
 document.querySelectorAll('[data-nav]').forEach(link => {
-  link.classList.toggle('active', Boolean(activeNav) && link.dataset.nav === activeNav);
+  const isActive = Boolean(activeNav) && link.dataset.nav === activeNav;
+  link.classList.toggle('active', isActive);
+  if (isActive) link.setAttribute('aria-current', 'location');
+  else link.removeAttribute('aria-current');
 });
 
 async function loadHeaderAccount() {
