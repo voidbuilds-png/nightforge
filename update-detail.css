@@ -10,3 +10,9 @@
 .update-article h3 a:hover{color:#c6a2ff}
 .update-back-button{margin-top:28px}
 @media(max-width:600px){.update-detail-main{padding:55px 5% 75px}.update-article{padding:25px 20px}.update-article h1{letter-spacing:-1px}}
+
+
+/* Devlog article image */
+.update-article-image{margin:28px 0 30px;overflow:hidden;border:1px solid var(--line);background:#0b0910}
+.update-article-image img{display:block;width:100%;max-height:520px;object-fit:cover}
+@media(max-width:600px){.update-article-image{margin:22px 0}.update-article-image img{max-height:320px}}
