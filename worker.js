@@ -86,7 +86,7 @@ async function getSessionUser(request, env) {
   if (!token || token.length > 100) return null;
   const tokenHash = await sha256(token);
   const row = await env.DB.prepare(
-    "SELECT users.id, users.email, users.nickname, users.email_verified_at, users.created_at " +
+    "SELECT users.id, users.email, users.nickname, users.email_verified_at, users.created_at, users.role, users.membership_tier, users.membership_lifetime " +
     "FROM sessions JOIN users ON users.id = sessions.user_id " +
     "WHERE sessions.token_hash = ? AND sessions.expires_at > ?"
   ).bind(tokenHash, new Date().toISOString()).first();
@@ -208,7 +208,10 @@ export default {
             email: user.email,
             nickname: user.nickname,
             emailVerified: Boolean(user.email_verified_at),
-            createdAt: user.created_at
+            createdAt: user.created_at,
+            role: user.role || "member",
+            membershipTier: user.membership_tier || "copper",
+            membershipLifetime: Number(user.membership_lifetime) === 1
           }
         });
       } catch {
