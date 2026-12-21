@@ -74,7 +74,7 @@ if (headerSearchInput) {
   let activeSuggestion = -1;
 
   function normalizeHeaderSearch(value) {
-    return value.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+    return value.toLocaleLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   }
 
   function renderHeaderSuggestions() {
@@ -89,7 +89,7 @@ if (headerSearchInput) {
     }
 
     const matches = packSuggestions.filter(pack => {
-      const words = normalizeHeaderSearch(pack.search + ' ' + pack.title).split(/\\s+/);
+      const words = normalizeHeaderSearch(pack.search + ' ' + pack.title).split(/\s+/);
       return words.some(word => word.startsWith(query));
     }).slice(0, 5);
 
