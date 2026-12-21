@@ -78,3 +78,8 @@
 
 /* Give the right-side header controls more room toward the screen edge */
 @media(min-width:901px){.topbar{padding-right:2.5%}.topbar.is-scrolled{padding-right:2.5%}}
+
+
+/* Fix the NF monogram alignment in the philosophy section */
+.manifesto-mark{display:flex;align-items:center;justify-content:center;gap:0;line-height:1;white-space:nowrap}
+.manifesto-mark span{display:inline-block;line-height:1}
