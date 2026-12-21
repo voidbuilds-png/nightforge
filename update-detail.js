@@ -31,6 +31,18 @@ fetch('updates.json')
     addText('h1', '', item.title, article);
     addText('p', 'update-article-meta', [item.date, item.state].filter(Boolean).join(' · '), article);
     addText('p', 'update-article-lead', item.description, article);
+    if (typeof item.image === 'string' && item.image.trim()) {
+      const figure = document.createElement('figure');
+      figure.className = 'update-article-image';
+      const image = document.createElement('img');
+      image.src = item.image;
+      image.alt = item.imageAlt || item.title || 'Изображение к обновлению NIGHTFORGE';
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.addEventListener('error', () => figure.remove(), { once: true });
+      figure.append(image);
+      article.append(figure);
+    }
     const body = document.createElement('div');
     body.className = 'update-article-body';
     (item.content || '').split(/\n\s*\n/).filter(Boolean).forEach(paragraph => {
