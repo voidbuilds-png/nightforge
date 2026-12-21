@@ -28,7 +28,7 @@ function normalizeSearch(value) {
   return value
     .toLocaleLowerCase()
     .normalize('NFD')
-    .replace(/[\\u0300-\\u036f]/g, '');
+    .replace(/[\u0300-\u036f]/g, '');
 }
 
 function updateCards() {
@@ -38,8 +38,8 @@ function updateCards() {
     const matchesFilter = activeFilter === 'all' || card.dataset.status === activeFilter;
     const matchesGenre = activeGenre === 'all' || card.dataset.genre === activeGenre;
     const title = normalizeSearch(card.querySelector('h3')?.textContent || '');
-    const searchWords = normalizeSearch(card.dataset.search || '').split(/\\s+/).filter(Boolean);
-    const titleWords = title.split(/\\s+/).filter(Boolean);
+    const searchWords = normalizeSearch(card.dataset.search || '').split(/\s+/).filter(Boolean);
+    const titleWords = title.split(/\s+/).filter(Boolean);
     const matchesSearch = !query ||
       title.startsWith(query) ||
       titleWords.some(word => word.startsWith(query)) ||
