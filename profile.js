@@ -77,6 +77,7 @@ function showAuthTab(tab) {
 authTabs.forEach(button => button.addEventListener('click', () => showAuthTab(button.dataset.authTab)));
 
 function showAccount(user) {
+  window.dispatchEvent(new Event('nightforge:account-updated'));
   authTabs.forEach(button => button.hidden = true);
   loginForm.hidden = true;
   registerForm.hidden = true;
@@ -104,6 +105,7 @@ function showAccount(user) {
 }
 
 function showSignedOut() {
+  window.dispatchEvent(new Event('nightforge:account-updated'));
   authTabs.forEach(button => button.hidden = false);
   signedInPanel.hidden = true;
   profileGrid.hidden = true;
