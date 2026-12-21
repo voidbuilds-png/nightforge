@@ -32,7 +32,7 @@
       <a href="index.html#updates" data-nav="updates">Обновления</a>
     </nav>
     <div class="header-actions">
-      <a class="header-search" href="index.html#searchInput"><span aria-hidden="true">⌕</span> Поиск сборок</a>
+      <form class="header-search" id="headerSearchForm" action="index.html" method="get" role="search"><span aria-hidden="true">⌕</span><input id="headerSearchInput" name="search" type="search" placeholder="Поиск сборок..." aria-label="Поиск сборок по названию" autocomplete="off"></form>
       <button class="header-download" type="button" disabled title="Лаунчер пока готовится">Скачать лаунчер</button>
       <a class="header-login" id="headerLogin" href="profile.html">Войти</a>
       <a class="header-account" id="headerAccount" href="profile.html" aria-label="Открыть профиль" title="Личный кабинет" hidden><span id="headerAvatar">N</span></a>
