@@ -27,6 +27,14 @@ fetch('updates.json')
       return;
     }
 
+    document.title = `${item.title || 'Обновление'} — Devlog NIGHTFORGE`;
+    const descriptionMeta = document.querySelector('meta[name="description"]');
+    if (descriptionMeta && item.description) descriptionMeta.content = item.description;
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = `${item.title || 'Обновление'} — NIGHTFORGE`;
+    const ogDescription = document.querySelector('meta[property="og:description"]');
+    if (ogDescription && item.description) ogDescription.content = item.description;
+
     addText('div', 'eyebrow', 'NIGHTFORGE / ' + (item.type || 'UPDATE'), article);
     addText('h1', '', item.title, article);
     addText('p', 'update-article-meta', [item.date, item.state].filter(Boolean).join(' · '), article);
