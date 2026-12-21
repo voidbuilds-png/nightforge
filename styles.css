@@ -166,3 +166,23 @@
   .topbar .header-search{width:34px;min-width:34px;padding:0;font-size:0}
   .topbar .header-search>span{font-size:20px}
 }
+
+
+/* Interactive search in the shared header */
+.header-search{width:178px;min-width:0;justify-content:flex-start;cursor:text}
+.header-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#f4f0fa;font:700 9px Manrope,sans-serif;letter-spacing:.1px}
+.header-search input::placeholder{color:#a59aaf;opacity:1}
+.header-search:focus-within{border-color:rgba(198,162,255,.8);background:rgba(143,85,220,.15);box-shadow:0 0 0 3px rgba(165,108,255,.09)}
+.header-search input:focus-visible{outline:none}
+@media(max-width:1100px){.header-search{width:150px}}
+@media(max-width:900px){.header-search{width:165px}}
+@media(max-width:600px){
+  .header-search{width:36px;min-width:36px;height:36px;padding:0 9px;gap:0;transition:width .2s ease,background .2s,border-color .2s}
+  .header-search input{width:0;opacity:0;padding:0;pointer-events:none}
+  .header-search:focus-within{position:absolute;right:48px;width:min(220px,58vw);z-index:60;padding:0 10px;gap:7px}
+  .header-search:focus-within input{width:100%;opacity:1;pointer-events:auto}
+}
+@media(max-width:380px){
+  .topbar .header-search{width:34px;min-width:34px;padding:0 8px}
+  .topbar .header-search:focus-within{width:min(205px,56vw);padding:0 9px}
+}
