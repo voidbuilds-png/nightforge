@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080d">
+  <meta name="description" content="NIGHTFORGE Launcher — концепт игрового лаунчера.">
+  <title>NIGHTFORGE Launcher — Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+  <div class="launcher-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html" aria-label="NIGHTFORGE — сайт"><span class="brand-mark"><span>N</span></span><span>NIGHT<span>FORGE</span><small>GAME PLATFORM</small></span></a>
+      <div class="side-label">ПЛАТФОРМА</div>
+      <nav class="side-nav" aria-label="Навигация лаунчера">
+        <a class="active" href="#library" data-view="library"><i>▦</i> Библиотека <span class="nav-count">2</span></a>
+        <a href="#discover" data-view="discover"><i>✧</i> Обзор</a>
+        <a href="#downloads" data-view="downloads"><i>⇩</i> Загрузки <span class="nav-dot"></span></a>
+      </nav>
+      <div class="side-label collection-label">МОЯ КОЛЛЕКЦИЯ</div>
+      <div class="collection">
+        <button class="collection-item selected" data-pack="lighthouse"><span class="mini-cover mini-lighthouse"></span><span><b>THE SILENT<br>LIGHTHOUSE</b><small>1.20.1 · HORROR</small></span></button>
+        <button class="collection-item" data-pack="frontier"><span class="mini-cover mini-frontier"></span><span><b>THE FIRST<br>FRONTIER</b><small>COMING SOON</small></span></button>
+      </div>
+      <div class="sidebar-bottom">
+        <a href="index.html"><i>↗</i> Открыть сайт NIGHTFORGE</a>
+        <button class="settings-link" id="settingsButton"><i>⚙</i> Настройки</button>
+        <div class="sidebar-version"><span class="online-dot"></span> NIGHTFORGE CLIENT <b>CONCEPT 0.1</b></div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="library">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>МОЯ БИБЛИОТЕКА</span><i>/</i><b id="crumbTitle">THE SILENT LIGHTHOUSE</b></div>
+        <div class="top-actions"><span class="connection"><i></i> ВСЁ СТАБИЛЬНО</span><button class="profile-button" id="profileButton"><span class="avatar">N</span><span><b>Игрок NIGHTFORGE</b><small>DEMO PROFILE</small></span><i>⌄</i></button></div>
+      </header>
+
+      <section class="feature" id="feature">
+        <div class="feature-art lighthouse-art" id="featureArt">
+          <div class="art-grain"></div><div class="art-moon"></div><div class="art-stars"></div>
+          <div class="art-island island-back"></div><div class="art-island island-front"></div>
+          <div class="art-sea"></div><div class="art-tower"><span></span><i></i></div>
+          <div class="art-fog fog-one"></div><div class="art-fog fog-two"></div>
+          <div class="art-vignette"></div>
+          <div class="feature-index">NIGHTFORGE ORIGINALS <b>№ 001</b></div>
+          <div class="feature-content">
+            <div class="feature-kicker"><span class="live-pulse"></span><span id="featureStatus">ВАШЕ СЛЕДУЮЩЕЕ ПРИКЛЮЧЕНИЕ</span></div>
+            <div class="feature-title" id="featureTitle">THE SILENT<br><em>LIGHTHOUSE</em></div>
+            <p id="featureDescription">Маяк не указывает путь. Он удерживает нечто в глубине.</p>
+            <div class="feature-tags" id="featureTags"><span>HORROR</span><span>EXPLORATION</span><span>JAVA 1.20.1</span></div>
+          </div>
+          <div class="art-coordinate">56° N / 04° E <span>— NORTH SEA</span></div>
+        </div>
+
+        <div class="feature-footer">
+          <div class="install-info"><span class="install-icon">◈</span><span><b id="installTitle">Сборка готова к запуску</b><small id="installSub">Установлена · Версия 0.8.4-preview</small></span></div>
+          <div class="launch-area"><div class="launch-meta"><span id="launchHint">MINECRAFT JAVA EDITION</span><span id="launchVersion">1.20.1</span></div><button class="play-button" id="playButton"><span class="play-symbol">▶</span><span id="playLabel">ИГРАТЬ</span><b>→</b></button></div>
+        </div>
+      </section>
+
+      <section class="library-section">
+        <div class="section-head"><div><div class="section-eyebrow">ВАША КОЛЛЕКЦИЯ</div><h2>МИРЫ <span>ДЛЯ ИССЛЕДОВАНИЯ</span></h2></div><button class="sort-button" id="sortButton">ПОСЛЕДНИЕ <span>⌄</span></button></div>
+        <div class="library-grid">
+          <button class="library-card chosen" data-pack="lighthouse"><span class="card-art card-lighthouse"><i>NF / 001</i><b>01</b></span><span class="card-copy"><b>THE SILENT LIGHTHOUSE</b><small><span class="card-status"></span> УСТАНОВЛЕНА <i>JAVA · 1.20.1</i></small></span><span class="card-arrow">↗</span></button>
+          <button class="library-card" data-pack="frontier"><span class="card-art card-frontier"><i>NF / 002</i><b>02</b></span><span class="card-copy"><b>THE FIRST FRONTIER</b><small><span class="soon-status"></span> СКОРО <i>В РАЗРАБОТКЕ</i></small></span><span class="card-arrow">↗</span></button>
+          <button class="add-card" id="addPack"><span>＋</span><b>НАЙТИ НОВЫЕ МИРЫ</b><small>ОТКРЫТЬ КАТАЛОГ NIGHTFORGE</small></button>
+        </div>
+      </section>
+      <footer class="main-footer"><span>© 2026 NIGHTFORGE — CRAFTED FOR YOUR NEXT WORLD.</span><span>КОНЦЕПТ ИНТЕРФЕЙСА <b>·</b> НЕ ИГРОВОЙ КЛИЕНТ</span></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog class="settings-dialog" id="settingsDialog">
+    <form method="dialog"><button class="dialog-close" aria-label="Закрыть">×</button></form>
+    <div class="section-eyebrow">NIGHTFORGE CLIENT</div><h2>НАСТРОЙКИ</h2>
+    <p>Это демонстрация будущего лаунчера. Настоящие игровые параметры появятся в рабочей версии.</p>
+    <label>ПАМЯТЬ JAVA <select disabled><option>4 GB — рекомендовано</option></select></label>
+    <label>ПАПКА ИГРЫ <input disabled value="Будет доступно в приложении"></label>
+    <div class="dialog-note">◈ Настройки пока доступны только для предварительного просмотра.</div>
+  </dialog>
+  <script src="launcher.js"></script>
+</body>
+</html>
