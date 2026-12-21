@@ -42,8 +42,13 @@ async function verifyPassword(password, stored) {
     if (algorithm !== "pbkdf2_sha256") return false;
     const iterations = Number(iterationsText);
     if (!Number.isInteger(iterations) || iterations < 100000 || iterations > 1000000) return false;
-    const actual = await hashPassword(password, fromBase64url(saltText));
-    return constantTimeEqual(actual.split("$")[3], expected);
+    const key = await crypto.subtle.importKey("raw", encoder.encode(password), "PBKDF2", false, ["deriveBits"]);
+    const bits = await crypto.subtle.deriveBits(
+      { name: "PBKDF2", hash: "SHA-256", salt: fromBase64url(saltText), iterations },
+      key,
+      256
+    );
+    return constantTimeEqual(base64url(new Uint8Array(bits)), expected);
   } catch {
     return false;
   }
