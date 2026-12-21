@@ -147,6 +147,9 @@ export default {
           "Set-Cookie": sessionCookie(token)
         });
       } catch (error) {
+        const errorName = error && typeof error.name === "string" ? error.name : "UnknownError";
+        const errorMessage = error && typeof error.message === "string" ? error.message : String(error);
+        console.error("NIGHTFORGE_REGISTER_ERROR", errorName, errorMessage);
         if (String(error).toLowerCase().includes("unique")) {
           return json({ error: "Аккаунт с такой почтой уже существует." }, 409);
         }
