@@ -44,3 +44,20 @@ fetch('updates.json')
     article.replaceChildren();
     addText('p', 'updates-loading', 'Не удалось загрузить запись. Попробуй обновить страницу позже.', article);
   });
+
+const menuToggle = document.getElementById('menuToggle');
+const nav = document.getElementById('nav');
+if (menuToggle && nav) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Открыть меню');
+    menuToggle.textContent = '☰';
+  }));
+}
