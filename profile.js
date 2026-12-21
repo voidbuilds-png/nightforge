@@ -171,7 +171,6 @@ document.getElementById('passwordChangeForm').addEventListener('submit', async e
   event.preventDefault();
   const form = event.currentTarget;
   const button = form.querySelector('button[type="submit"]');
-  const currentPassword = document.getElementById('currentPassword').value;
   const newPassword = document.getElementById('newPassword').value;
   if (newPassword.length < 10 || newPassword.length > 128) {
     setMessage('Новый пароль должен содержать от 10 до 128 символов.', true);
@@ -182,7 +181,7 @@ document.getElementById('passwordChangeForm').addEventListener('submit', async e
   try {
     const data = await api('/api/password', {
       method: 'POST',
-      body: JSON.stringify({ currentPassword, newPassword })
+      body: JSON.stringify({ newPassword })
     });
     form.reset();
     setMessage(data.message);
