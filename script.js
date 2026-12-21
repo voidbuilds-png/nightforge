@@ -8,6 +8,19 @@ const resetCatalog = document.getElementById('resetCatalog');
 let activeFilter = 'all';
 let activeGenre = 'all';
 
+function syncFilterButtons() {
+  filters.querySelectorAll('button[data-filter]').forEach(button => {
+    const active = button.dataset.filter === activeFilter;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+  genreFilters.querySelectorAll('button[data-genre]').forEach(button => {
+    const active = button.dataset.genre === activeGenre;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  });
+}
+
 function updateCards() {
   const query = searchInput.value.trim().toLowerCase();
   let visible = 0;
@@ -23,14 +36,13 @@ function updateCards() {
   resultsCount.textContent = `Найдено сборок: ${visible} из ${cards.length}`;
   const hasActiveFilters = Boolean(query) || activeFilter !== 'all' || activeGenre !== 'all';
   resetCatalog.hidden = !hasActiveFilters;
+  syncFilterButtons();
 }
 searchInput.addEventListener('input', updateCards);
 resetCatalog.addEventListener('click', () => {
   searchInput.value = '';
   activeFilter = 'all';
   activeGenre = 'all';
-  filters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item.dataset.filter === 'all'));
-  genreFilters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item.dataset.genre === 'all'));
   updateCards();
 });
 
@@ -38,14 +50,12 @@ filters.addEventListener('click', event => {
   const button = event.target.closest('button[data-filter]');
   if (!button) return;
   activeFilter = button.dataset.filter;
-  filters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
   updateCards();
 });
 genreFilters.addEventListener('click', event => {
   const button = event.target.closest('button[data-genre]');
   if (!button) return;
   activeGenre = button.dataset.genre;
-  genreFilters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
   updateCards();
 });
 
