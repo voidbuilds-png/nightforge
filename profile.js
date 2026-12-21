@@ -185,6 +185,7 @@ nicknameForm.addEventListener('submit', async event => {
     });
     profileName.textContent = data.nickname;
     avatar.textContent = data.nickname.charAt(0).toUpperCase();
+    window.dispatchEvent(new Event('nightforge:account-updated'));
     document.getElementById('nicknameMessage').textContent = 'Никнейм сохранён в аккаунте.';
   } catch (error) {
     document.getElementById('nicknameMessage').textContent = error.message;
