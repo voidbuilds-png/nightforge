@@ -127,3 +127,20 @@
   .pack-card:hover{transform:none}
   .pack-card:hover .pack-visual:before{transform:none}
 }
+
+
+/* Richer modpack cards */
+.pack-info{display:flex;flex-direction:column}
+.pack-info>p{min-height:58px}
+.pack-tags{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 2px}
+.pack-tags span{padding:6px 8px;border:1px solid rgba(181,138,255,.17);border-radius:2px;background:rgba(143,85,220,.055);color:#b9a5d2;font-size:7px;font-weight:800;letter-spacing:1px}
+.pack-bottom{margin-top:19px;gap:12px}
+.pack-cta{display:inline-flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid rgba(181,138,255,.3);border-radius:3px;background:rgba(143,85,220,.09);transition:background .2s,border-color .2s,transform .2s;white-space:nowrap}
+.pack-cta:hover{background:rgba(143,85,220,.2);border-color:rgba(181,138,255,.65);transform:translateY(-1px)}
+.pack-cta b{font-size:13px}
+.pack-card.featured .visual-tag{background:rgba(94,57,139,.55);border-color:rgba(208,177,255,.38)}
+@media(max-width:600px){
+  .pack-info>p{min-height:0}
+  .pack-bottom{align-items:flex-start;flex-direction:column}
+  .pack-cta{align-self:flex-start}
+}
