@@ -14,17 +14,21 @@
 </head>
 <body class="subscriptions-page">
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="index.html"><span class="brand-mark"><span>N</span></span><span>NIGHT<span class="brand-accent">FORGE</span></span></a>
-    <nav class="nav" id="nav">
-      <a href="index.html#home">Главная</a>
-      <a href="index.html#packs">Сборки</a>
-      <a class="active" href="subscriptions.html">Подписки</a>
-      <a href="profile.html">Личный кабинет</a>
-      <a href="index.html#about">О проекте</a>
-      <a href="index.html#updates">Обновления</a>
+  <header class="topbar" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="NIGHTFORGE — главная"><span class="brand-mark"><span>N</span></span><span>NIGHT<span class="brand-accent">FORGE</span></span></a>
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="index.html#home" data-nav="home">Главная</a>
+      <a href="index.html#packs" data-nav="packs">Сборки</a>
+      <a href="subscriptions.html" data-nav="subscriptions">Подписки</a>
+      <a href="index.html#about" data-nav="about">О проекте</a>
+      <a href="index.html#updates" data-nav="updates">Обновления</a>
     </nav>
-    <a class="header-button" href="#plans">Выбрать тариф <span>↗</span></a>
+    <div class="header-actions">
+      <a class="header-search" href="index.html#packs"><span aria-hidden="true">⌕</span> Поиск сборок</a>
+      <button class="header-download" type="button" disabled title="Лаунчер пока готовится">Скачать лаунчер</button>
+      <a class="header-login" id="headerLogin" href="profile.html">Войти</a>
+      <a class="header-account" id="headerAccount" href="profile.html" aria-label="Открыть профиль" title="Личный кабинет" hidden><span id="headerAvatar">N</span></a>
+    </div>
     <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
   </header>
 
@@ -136,6 +140,7 @@
   </main>
 
   <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark"><span>N</span></span><span>NIGHT<span class="brand-accent">FORGE</span></span></a><span>НЕЗАВИСИМЫЙ ПРОЕКТ ДЛЯ ЛЮБИТЕЛЕЙ MINECRAFT</span><span>© 2026 NIGHTFORGE</span><p class="disclaimer">Minecraft является товарным знаком Mojang Studios. NIGHTFORGE — независимый фанатский проект и не связан с Mojang или Microsoft.</p></footer>
+  <script src="header.js"></script>
   <script src="subscriptions.js"></script>
 </body>
 </html>
