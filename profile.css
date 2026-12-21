@@ -22,3 +22,8 @@
 .logout-button{max-width:220px}
 .profile-grid[hidden],.auth-form[hidden],.signed-in[hidden]{display:none}
 @media(max-width:700px){.auth-panel{padding:21px}}
+
+.developer-badge{display:inline-flex;align-items:center;gap:6px;margin:0 0 8px;padding:5px 8px;border:1px solid rgba(176,125,255,.55);background:linear-gradient(110deg,rgba(124,67,190,.22),rgba(70,42,110,.12));color:#d8b8ff;font-size:8px;font-weight:800;letter-spacing:1.3px;box-shadow:0 0 18px rgba(151,93,220,.12)}
+.developer-badge[hidden]{display:none}
+.developer-badge span{font-family:monospace;font-size:10px;color:#f0dfff}
+.membership-card .tier-status{color:#c6a0f4}
