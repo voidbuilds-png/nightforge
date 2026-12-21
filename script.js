@@ -8,6 +8,9 @@ const resetCatalog = document.getElementById('resetCatalog');
 let activeFilter = 'all';
 let activeGenre = 'all';
 
+const initialSearch = new URLSearchParams(location.search).get('search') || '';
+if (initialSearch) searchInput.value = initialSearch;
+
 function syncFilterButtons() {
   filters.querySelectorAll('button[data-filter]').forEach(button => {
     const active = button.dataset.filter === activeFilter;
