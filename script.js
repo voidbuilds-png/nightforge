@@ -3,6 +3,8 @@ const filters = document.getElementById('filters');
 const cards = [...document.querySelectorAll('.pack-card')];
 const emptyState = document.getElementById('emptyState');
 const genreFilters = document.getElementById('genreFilters');
+const resultsCount = document.getElementById('resultsCount');
+const resetCatalog = document.getElementById('resetCatalog');
 let activeFilter = 'all';
 let activeGenre = 'all';
 
@@ -18,8 +20,20 @@ function updateCards() {
     if (show) visible++;
   });
   emptyState.hidden = visible !== 0;
+  resultsCount.textContent = `Найдено сборок: ${visible} из ${cards.length}`;
+  const hasActiveFilters = Boolean(query) || activeFilter !== 'all' || activeGenre !== 'all';
+  resetCatalog.hidden = !hasActiveFilters;
 }
 searchInput.addEventListener('input', updateCards);
+resetCatalog.addEventListener('click', () => {
+  searchInput.value = '';
+  activeFilter = 'all';
+  activeGenre = 'all';
+  filters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item.dataset.filter === 'all'));
+  genreFilters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item.dataset.genre === 'all'));
+  updateCards();
+});
+
 filters.addEventListener('click', event => {
   const button = event.target.closest('button[data-filter]');
   if (!button) return;
@@ -92,6 +106,8 @@ function renderUpdates(items) {
     updatesList.append(row);
   });
 }
+
+updateCards();
 
 fetch('updates.json')
   .then(response => {
