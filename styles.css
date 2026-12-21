@@ -50,3 +50,9 @@
 
 /* Catalog genre filters */
 .filter-groups{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.genre-filters .filter{border-style:dashed}.filter-groups .filter-buttons{flex-wrap:wrap;justify-content:flex-end}@media(max-width:600px){.filter-groups{align-items:flex-start;width:100%}.filter-groups .filter-buttons{justify-content:flex-start}.genre-filters{margin-top:0}}
+
+
+/* Updates feed */
+.updates-list{border-bottom:1px solid var(--line)}
+.updates-list .update-row:first-child{border-top:1px solid var(--line)}
+.updates-loading{padding:22px 0;color:var(--muted);font-size:11px}
