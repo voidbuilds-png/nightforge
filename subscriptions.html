@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080d">
+  <meta name="description" content="Выбери уровень NIGHTFORGE: от бесплатного доступа до полного набора возможностей платформы.">
+  <title>Подписки — NIGHTFORGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="subscriptions.css">
+</head>
+<body class="subscriptions-page">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"><span>N</span></span><span>NIGHT<span class="brand-accent">FORGE</span></span></a>
+    <nav class="nav" id="nav">
+      <a href="index.html#home">Главная</a>
+      <a href="index.html#packs">Сборки</a>
+      <a class="active" href="subscriptions.html">Подписки</a>
+      <a href="index.html#about">О проекте</a>
+      <a href="index.html#updates">Обновления</a>
+    </nav>
+    <a class="header-button" href="#plans">Выбрать тариф <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="subscription-hero">
+      <div class="eyebrow"><span class="pulse"></span> NIGHTFORGE MEMBERSHIP</div>
+      <h1>ТВОЙ МИР.<br><span>ТВОИ ПРАВИЛА.</span></h1>
+      <p>Начни бесплатно и открывай новые возможности NIGHTFORGE по мере роста своей коллекции миров.</p>
+      <a class="button button-primary" href="#plans">Сравнить тарифы <span>↓</span></a>
+      <div class="membership-note"><span class="note-mark">NF</span><span>Один аккаунт для лаунчера, друзей, авторских сборок и игрового сообщества.</span></div>
+    </section>
+
+    <section class="plans-section" id="plans">
+      <div class="plans-heading">
+        <div><div class="eyebrow">ВЫБЕРИ СВОЙ УРОВЕНЬ</div><h2>ПЯТЬ СТУПЕНЕЙ <span>NIGHTFORGE</span></h2></div>
+        <p>Платные тарифы продлеваются автоматически раз в месяц. Отменить продление можно в любой момент.</p>
+      </div>
+
+      <div class="plan-grid">
+        <article class="plan-card plan-copper">
+          <div class="plan-top"><span class="plan-symbol">Cu</span><span class="plan-kicker">БАЗОВЫЙ ДОСТУП</span></div>
+          <h3>Медь</h3><p class="plan-subtitle">Начни своё путешествие.</p>
+          <div class="plan-price">0 ₽ <span>/ навсегда</span></div>
+          <ul><li>Доступ к лаунчеру</li><li>Аккаунт и профиль игрока</li><li>Список друзей и статус онлайн</li><li>Просмотр каталога сборок</li><li>Базовая поддержка</li></ul>
+          <a class="plan-button plan-button-muted" href="index.html">Уже доступно</a>
+        </article>
+
+        <article class="plan-card plan-iron">
+          <div class="plan-top"><span class="plan-symbol">Fe</span><span class="plan-kicker">ПЕРВЫЙ ПЛАТНЫЙ</span></div>
+          <h3>Железо <span class="rank-badge iron">IRON</span></h3><p class="plan-subtitle">Открой авторские миры NF.</p>
+          <div class="plan-price">169 ₽ <span>/ месяц</span></div>
+          <ul><li>Всё из тарифа «Медь»</li><li>Все доступные авторские сборки NF</li><li>Установка сборок через лаунчер</li><li>Обновления сборок</li><li>Отзывы и оценки сборок</li><li>Значок IRON в профиле</li></ul>
+          <button class="plan-button" type="button" disabled>Скоро</button>
+        </article>
+
+        <article class="plan-card plan-gold">
+          <div class="plan-top"><span class="plan-symbol">Au</span><span class="plan-kicker">БОЛЬШЕ ВОЗМОЖНОСТЕЙ</span></div>
+          <h3>Золото <span class="rank-badge gold">GOLD</span></h3><p class="plan-subtitle">Будь на шаг впереди.</p>
+          <div class="plan-price">389 ₽ <span>/ месяц</span></div>
+          <ul><li>Всё из тарифа «Железо»</li><li>Приоритетная техническая поддержка</li><li>Ранний доступ к новым сборкам</li><li>Доступ к тестовым версиям</li><li>Значок GOLD в профиле</li></ul>
+          <button class="plan-button" type="button" disabled>Скоро</button>
+        </article>
+
+        <article class="plan-card plan-diamond">
+          <div class="plan-top"><span class="plan-symbol">◇</span><span class="plan-kicker">СВОЁ СООБЩЕСТВО</span></div>
+          <h3>Алмаз <span class="rank-badge diamond">DIAMOND</span></h3><p class="plan-subtitle">Будь ближе к команде NF.</p>
+          <div class="plan-price">499 ₽ <span>/ месяц</span></div>
+          <ul><li>Всё из тарифа «Золото»</li><li>Закрытый чат NIGHTFORGE</li><li>Общение с участниками сообщества</li><li>Закрытые новости и дневники разработки</li><li>Значок DIAMOND в профиле</li></ul>
+          <button class="plan-button" type="button" disabled>Скоро</button>
+        </article>
+
+        <article class="plan-card plan-netherite">
+          <div class="plan-top"><span class="plan-symbol">N</span><span class="plan-kicker">МАКСИМАЛЬНЫЙ УРОВЕНЬ</span></div>
+          <h3>Незерит <span class="rank-badge netherite">NETHERITE</span></h3><p class="plan-subtitle">Играй вместе. Создавай истории.</p>
+          <div class="plan-price">699 ₽ <span>/ месяц</span></div>
+          <ul><li>Всё из тарифа «Алмаз»</li><li>Совместная игра через лаунчер</li><li>Создание игровых комнат</li><li>Приглашение друзей в комнаты</li><li>Максимальный приоритет поддержки</li><li>Ранний доступ к функциям лаунчера</li><li>Значок NETHERITE в профиле</li></ul>
+          <button class="plan-button" type="button" disabled>Скоро</button>
+        </article>
+      </div>
+      <p class="plans-footnote">Платные функции и каталог сборок будут доступны после запуска соответствующих возможностей платформы. Кнопки покупки пока отключены — приём платежей ещё не подключён.</p>
+    </section>
+
+    <section class="lifetime-section">
+      <div class="lifetime-copy">
+        <div class="eyebrow">ОДНА ПОКУПКА — БЕЗ ЕЖЕМЕСЯЧНОЙ ОПЛАТЫ</div>
+        <h2>NIGHTFORGE <span>LIFETIME</span></h2>
+        <p>Получай бессрочный доступ к платным возможностям NIGHTFORGE на условиях, указанных при покупке.</p>
+        <ul><li>Возможности уровня «Незерит»</li><li>Авторские сборки и обновления</li><li>Закрытый чат и совместная игра</li><li>Специальный значок LIFETIME</li><li>Без автоматического продления</li></ul>
+      </div>
+      <div class="lifetime-price"><span class="lifetime-label">ПОЖИЗНЕННЫЙ ДОСТУП</span><strong>3 000 ₽</strong><span>разовая оплата</span><button class="plan-button" type="button" disabled>Скоро</button></div>
+    </section>
+
+    <section class="comparison-section">
+      <div class="eyebrow">НИЧЕГО ЛИШНЕГО</div>
+      <h2>СРАВНИ <span>ВОЗМОЖНОСТИ</span></h2>
+      <div class="comparison-wrap">
+        <table class="comparison-table">
+          <thead><tr><th>Возможность</th><th>Медь</th><th>Железо</th><th>Золото</th><th>Алмаз</th><th>Незерит</th></tr></thead>
+          <tbody>
+            <tr><td>Лаунчер и аккаунт</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Список друзей</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Авторские сборки NF</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Обновления сборок</td><td>—</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Значок тарифа</td><td>—</td><td>IRON</td><td>GOLD</td><td>DIAMOND</td><td>NETHERITE</td></tr>
+            <tr><td>Приоритетная поддержка</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Ранний доступ и тестовые версии</td><td>—</td><td>—</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Закрытый чат</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Закрытые дневники разработки</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Совместная игра и игровые комнаты</td><td>—</td><td>—</td><td>—</td><td>—</td><td>✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="comparison-hint">На телефоне таблицу можно прокручивать по горизонтали.</p>
+    </section>
+
+    <section class="subscription-faq">
+      <div class="eyebrow">ПРОЗРАЧНЫЕ УСЛОВИЯ</div><h2>ЧАСТЫЕ <span>ВОПРОСЫ</span></h2>
+      <div class="faq-item"><h3>Подписка продлевается автоматически?</h3><p>Да. После подключения оплаты выбранный платный тариф будет автоматически продлеваться каждый месяц. Перед оплатой будут показаны цена, период и условия продления.</p></div>
+      <div class="faq-item"><h3>Можно ли отменить подписку?</h3><p>Да. Отменить автоматическое продление можно в личном кабинете. После отмены доступ к платным функциям сохранится до конца уже оплаченного периода.</p></div>
+      <div class="faq-item"><h3>Что будет после окончания подписки?</h3><p>Аккаунт вернётся к бесплатному уровню «Медь». Доступ к платным функциям приостановится, а профиль и список друзей останутся.</p></div>
+      <div class="faq-item"><h3>Чем отличается LIFETIME?</h3><p>Это разовая покупка бессрочного доступа к платным возможностям платформы. Ежемесячных списаний нет. Условия и ограничения будут указаны перед покупкой.</p></div>
+    </section>
+
+    <section class="subscription-cta">
+      <div class="eyebrow">ТВОЁ СООБЩЕСТВО НАЧИНАЕТСЯ ЗДЕСЬ</div>
+      <h2>ВЫБЕРИ СВОЙ<br><span>УРОВЕНЬ NIGHTFORGE.</span></h2>
+      <a class="button button-ghost" href="index.html">Вернуться на главную <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark"><span>N</span></span><span>NIGHT<span class="brand-accent">FORGE</span></span></a><span>НЕЗАВИСИМЫЙ ПРОЕКТ ДЛЯ ЛЮБИТЕЛЕЙ MINECRAFT</span><span>© 2026 NIGHTFORGE</span><p class="disclaimer">Minecraft является товарным знаком Mojang Studios. NIGHTFORGE — независимый фанатский проект и не связан с Mojang или Microsoft.</p></footer>
+  <script src="subscriptions.js"></script>
+</body>
+</html>
