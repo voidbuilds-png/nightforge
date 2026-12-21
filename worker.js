@@ -170,6 +170,24 @@ export default {
       }, 200, { "Set-Cookie": sessionCookie(token) });
     }
 
+    if (url.pathname === "/api/profile" && request.method === "PATCH") {
+      try {
+        const user = await getSessionUser(request, env);
+        if (!user) return json({ error: "Сначала войди в аккаунт." }, 401);
+        const body = await readJson(request);
+        const nickname = body && typeof body.nickname === "string" ? body.nickname.trim() : "";
+        if (!/^[A-Za-z0-9_]{3,16}$/.test(nickname)) {
+          return json({ error: "Никнейм: 3–16 латинских букв, цифр или знаков _." }, 400);
+        }
+        await env.DB.prepare(
+          "UPDATE users SET nickname = ?, updated_at = ? WHERE id = ?"
+        ).bind(nickname, new Date().toISOString(), user.id).run();
+        return json({ ok: true, nickname });
+      } catch {
+        return json({ error: "Не удалось сохранить профиль." }, 500);
+      }
+    }
+
     if (url.pathname === "/api/me" && request.method === "GET") {
       try {
         const user = await getSessionUser(request, env);
