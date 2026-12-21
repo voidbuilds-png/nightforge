@@ -67,14 +67,14 @@
       </div>
       <div class="filters">
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти сборку..."></label>
-        <div class="filter-buttons" id="filters">
+        <div class="filter-groups"><div class="filter-buttons" id="filters" aria-label="Фильтр по статусу">
           <button class="filter active" data-filter="all">Все</button>
           <button class="filter" data-filter="development">В разработке</button>
           <button class="filter" data-filter="planned">Скоро</button>
-        </div>
+        </div><div class="filter-buttons genre-filters" id="genreFilters" aria-label="Фильтр по жанру"><button class="filter active" data-genre="all">Все жанры</button><button class="filter" data-genre="horror">Хоррор</button><button class="filter" data-genre="adventure">Приключения</button></div></div>
       </div>
       <div class="pack-grid" id="packGrid">
-        <article class="pack-card featured" data-status="development" data-search="silent lighthouse тихий маяк атмосферная реализм">
+        <article class="pack-card featured" data-status="development" data-genre="horror" data-search="silent lighthouse тихий маяк атмосферная реализм">
           <div class="pack-visual lighthouse-visual"><span class="visual-tag">ГЛАВНЫЙ ПРОЕКТ</span><div class="visual-orb"></div><div class="visual-lighthouse"><span></span></div><div class="visual-ground"></div><span class="visual-code">NF / 001</span></div>
           <div class="pack-info">
             <div class="pack-topline"><span class="status status-live"><i></i> В РАЗРАБОТКЕ</span><span class="version">JAVA · 1.20.1</span></div>
@@ -83,7 +83,7 @@
             <div class="pack-bottom"><span class="pack-type">АТМОСФЕРА · ИССЛЕДОВАНИЕ</span><a href="lighthouse.html">Подробнее <b>↗</b></a></div>
           </div>
         </article>
-        <article class="pack-card" data-status="planned" data-search="frontier frontier survival выживание приключение">
+        <article class="pack-card" data-status="planned" data-genre="adventure" data-search="frontier frontier survival выживание приключение">
           <div class="pack-visual frontier-visual"><span class="visual-tag">COMING SOON</span><div class="frontier-sun"></div><div class="frontier-ridge ridge-one"></div><div class="frontier-ridge ridge-two"></div><span class="visual-code">NF / 002</span></div>
           <div class="pack-info">
             <div class="pack-topline"><span class="status status-soon"><i></i> СКОРО</span><span class="version">JAVA · TBD</span></div>
