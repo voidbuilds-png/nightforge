@@ -196,6 +196,32 @@ export default {
       }
     }
 
+
+    if (url.pathname === "/api/password" && request.method === "POST") {
+      try {
+        const user = await getSessionUser(request, env);
+        if (!user) return json({ error: "Сначала войди в аккаунт." }, 401);
+        const body = await readJson(request);
+        if (!body || typeof body.currentPassword !== "string" || typeof body.newPassword !== "string") {
+          return json({ error: "Заполни оба поля пароля." }, 400);
+        }
+        if (body.newPassword.length < 10 || body.newPassword.length > 128) {
+          return json({ error: "Новый пароль должен содержать от 10 до 128 символов." }, 400);
+        }
+        const record = await env.DB.prepare("SELECT password_hash FROM users WHERE id = ?").bind(user.id).first();
+        if (!record || !(await verifyPassword(body.currentPassword, record.password_hash))) {
+          return json({ error: "Текущий пароль указан неверно." }, 401);
+        }
+        const passwordHash = await hashPassword(body.newPassword);
+        await env.DB.prepare("UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?")
+          .bind(passwordHash, new Date().toISOString(), user.id).run();
+        return json({ ok: true, message: "Пароль успешно изменён." });
+      } catch (error) {
+        console.error("NIGHTFORGE_PASSWORD_CHANGE_ERROR", error && error.message ? error.message : String(error));
+        return json({ error: "Не удалось изменить пароль. Попробуй позже." }, 500);
+      }
+    }
+
     if (url.pathname === "/api/me" && request.method === "GET") {
       try {
         const user = await getSessionUser(request, env);
