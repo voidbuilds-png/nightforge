@@ -186,3 +186,15 @@
   .topbar .header-search{width:34px;min-width:34px;padding:0 8px}
   .topbar .header-search:focus-within{width:min(205px,56vw);padding:0 9px}
 }
+
+
+/* Live pack suggestions in the shared header search */
+.header-search{position:relative}
+.header-search-suggestions{position:absolute;top:calc(100% + 10px);left:0;width:max(100%,250px);max-width:min(320px,80vw);z-index:100;padding:6px;border:1px solid rgba(181,138,255,.28);border-radius:4px;background:rgba(17,15,25,.98);box-shadow:0 18px 45px rgba(0,0,0,.48);backdrop-filter:blur(16px)}
+.header-search-suggestions[hidden]{display:none}
+.header-search-option{display:block;padding:12px 13px;border-radius:3px;color:#e9def8;font-size:10px;font-weight:800;letter-spacing:.5px;transition:background .18s,color .18s}
+.header-search-option:hover,.header-search-option[aria-selected="true"]{background:rgba(143,85,220,.2);color:#d2b6ff}
+.header-search-empty{padding:12px 13px;color:#9992a2;font-size:10px}
+@media(max-width:600px){
+  .header-search:focus-within .header-search-suggestions{top:calc(100% + 8px);left:auto;right:0;width:min(260px,78vw);max-width:78vw}
+}
