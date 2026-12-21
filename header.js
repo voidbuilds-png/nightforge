@@ -52,6 +52,43 @@ async function loadHeaderAccount() {
 }
 loadHeaderAccount();
 
+const headerSearchForm = document.getElementById('headerSearchForm');
+const headerSearchInput = document.getElementById('headerSearchInput');
+const catalogSearchInput = document.getElementById('searchInput');
+
+if (headerSearchInput) {
+  const params = new URLSearchParams(location.search);
+  const initialQuery = params.get('search') || '';
+  headerSearchInput.value = initialQuery;
+
+  if (catalogSearchInput && initialQuery) {
+    catalogSearchInput.value = initialQuery;
+    catalogSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+
+  headerSearchInput.addEventListener('input', () => {
+    if (!catalogSearchInput) return;
+    catalogSearchInput.value = headerSearchInput.value;
+    catalogSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  if (catalogSearchInput) {
+    catalogSearchInput.addEventListener('input', () => {
+      if (headerSearchInput.value !== catalogSearchInput.value) {
+        headerSearchInput.value = catalogSearchInput.value;
+      }
+    });
+  }
+
+  headerSearchForm?.addEventListener('submit', event => {
+    if (currentPage === 'index.html' && catalogSearchInput) {
+      event.preventDefault();
+      document.getElementById('packs')?.scrollIntoView({ behavior: 'smooth' });
+      catalogSearchInput.focus({ preventScroll: true });
+    }
+  });
+}
+
 window.addEventListener('nightforge:account-updated', loadHeaderAccount);
 
 // Единое управление мобильной навигацией на всех страницах.
