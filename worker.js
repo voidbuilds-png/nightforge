@@ -165,7 +165,7 @@ export default {
       }
       const email = body.email.trim().toLowerCase();
       const user = await env.DB.prepare(
-        "SELECT id, email, password_hash, nickname, email_verified_at FROM users WHERE email = ?"
+        "SELECT id, email, password_hash, nickname, email_verified_at, role, membership_tier, membership_lifetime FROM users WHERE email = ?"
       ).bind(email).first();
 
       const valid = user ? await verifyPassword(body.password, user.password_hash) : false;
@@ -174,7 +174,7 @@ export default {
       const token = await createSession(env, user.id);
       return json({
         ok: true,
-        user: { id: user.id, email: user.email, nickname: user.nickname, emailVerified: Boolean(user.email_verified_at) }
+        user: { id: user.id, email: user.email, nickname: user.nickname, emailVerified: Boolean(user.email_verified_at), role: user.role || "member", membershipTier: user.membership_tier || "copper", membershipLifetime: Number(user.membership_lifetime) === 1 }
       }, 200, { "Set-Cookie": sessionCookie(token) });
     }
 
