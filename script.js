@@ -50,3 +50,56 @@ genreFilters.addEventListener('click', event => {
   genreFilters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
   updateCards();
 });
+
+// Новости загружаются из отдельного файла updates.json.
+const updatesList = document.getElementById('updatesList');
+
+function renderUpdates(items) {
+  updatesList.replaceChildren();
+  if (!Array.isArray(items) || items.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'updates-loading';
+    empty.textContent = 'Пока нет опубликованных обновлений.';
+    updatesList.append(empty);
+    return;
+  }
+
+  items.forEach(item => {
+    const row = document.createElement('article');
+    row.className = 'update-row';
+
+    const number = document.createElement('div');
+    number.className = 'update-date';
+    number.textContent = item.number || '';
+    const type = document.createElement('span');
+    type.textContent = item.type || 'UPDATE';
+    number.append(type);
+
+    const content = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = item.title || 'Обновление NIGHTFORGE';
+    const description = document.createElement('p');
+    description.textContent = item.description || '';
+    content.append(title, description);
+
+    const state = document.createElement('span');
+    state.className = 'update-state';
+    state.textContent = item.state || '';
+    row.append(number, content, state);
+    updatesList.append(row);
+  });
+}
+
+fetch('updates.json')
+  .then(response => {
+    if (!response.ok) throw new Error('Не удалось загрузить обновления');
+    return response.json();
+  })
+  .then(renderUpdates)
+  .catch(() => {
+    updatesList.replaceChildren();
+    const error = document.createElement('p');
+    error.className = 'updates-loading';
+    error.textContent = 'Не удалось загрузить обновления. Попробуй обновить страницу позже.';
+    updatesList.append(error);
+  });
