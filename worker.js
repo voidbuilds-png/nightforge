@@ -124,7 +124,7 @@ export default {
       const email = body.email.trim().toLowerCase();
       const password = body.password;
       const nickname = typeof body.nickname === "string" ? body.nickname.trim() : "";
-      if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+      if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         return json({ error: "Проверь адрес электронной почты." }, 400);
       }
       if (password.length < 10 || password.length > 128) {
