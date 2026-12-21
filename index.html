@@ -78,7 +78,7 @@
         <a class="text-link" href="#packs">Все сборки <span>↗</span></a>
       </div>
       <div class="filters">
-        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти сборку..."></label>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти сборку..." aria-label="Поиск сборок по названию, описанию или жанру" aria-controls="packGrid" aria-describedby="resultsCount"></label>
         <div class="filter-groups"><div class="filter-buttons" id="filters" aria-label="Фильтр по статусу">
           <button class="filter active" data-filter="all">Все</button>
           <button class="filter" data-filter="development">В разработке</button>
