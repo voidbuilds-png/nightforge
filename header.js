@@ -66,10 +66,90 @@ if (headerSearchInput) {
     catalogSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
   }
 
+  const suggestions = document.getElementById('headerSearchSuggestions');
+  const packSuggestions = [
+    { title: 'THE SILENT LIGHTHOUSE', search: 'silent lighthouse тихий маяк', url: 'lighthouse.html' },
+    { title: 'THE FIRST FRONTIER', search: 'frontier survival приключение', url: 'index.html#packs' }
+  ];
+  let activeSuggestion = -1;
+
+  function normalizeHeaderSearch(value) {
+    return value.toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');
+  }
+
+  function renderHeaderSuggestions() {
+    if (!suggestions) return;
+    const query = normalizeHeaderSearch(headerSearchInput.value.trim());
+    suggestions.replaceChildren();
+    activeSuggestion = -1;
+    if (!query) {
+      suggestions.hidden = true;
+      headerSearchInput.removeAttribute('aria-activedescendant');
+      return;
+    }
+
+    const matches = packSuggestions.filter(pack => {
+      const words = normalizeHeaderSearch(pack.search + ' ' + pack.title).split(/\\s+/);
+      return words.some(word => word.startsWith(query));
+    }).slice(0, 5);
+
+    if (!matches.length) {
+      const empty = document.createElement('div');
+      empty.className = 'header-search-empty';
+      empty.textContent = 'Сборки не найдены';
+      suggestions.append(empty);
+      suggestions.hidden = false;
+      return;
+    }
+
+    matches.forEach((pack, index) => {
+      const option = document.createElement('a');
+      option.className = 'header-search-option';
+      option.href = pack.url === 'lighthouse.html'
+        ? 'lighthouse.html'
+        : `index.html?search=${encodeURIComponent(headerSearchInput.value.trim())}#packs`;
+      option.id = `headerSearchOption-${index}`;
+      option.setAttribute('role', 'option');
+      option.setAttribute('aria-selected', 'false');
+      option.textContent = pack.title;
+      suggestions.append(option);
+    });
+    suggestions.hidden = false;
+  }
+
   headerSearchInput.addEventListener('input', () => {
-    if (!catalogSearchInput) return;
-    catalogSearchInput.value = headerSearchInput.value;
-    catalogSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    if (catalogSearchInput) {
+      catalogSearchInput.value = headerSearchInput.value;
+      catalogSearchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    renderHeaderSuggestions();
+  });
+
+  headerSearchInput.addEventListener('keydown', event => {
+    if (!suggestions || suggestions.hidden) return;
+    const options = [...suggestions.querySelectorAll('.header-search-option')];
+    if (!options.length) return;
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      activeSuggestion = (activeSuggestion + (event.key === 'ArrowDown' ? 1 : -1) + options.length) % options.length;
+      options.forEach((option, index) => {
+        option.setAttribute('aria-selected', String(index === activeSuggestion));
+      });
+      headerSearchInput.setAttribute('aria-activedescendant', options[activeSuggestion].id);
+    } else if (event.key === 'Enter' && activeSuggestion >= 0) {
+      event.preventDefault();
+      options[activeSuggestion].click();
+    } else if (event.key === 'Escape') {
+      suggestions.hidden = true;
+      headerSearchInput.removeAttribute('aria-activedescendant');
+    }
+  });
+
+  document.addEventListener('click', event => {
+    if (!headerSearchForm?.contains(event.target)) {
+      if (suggestions) suggestions.hidden = true;
+      headerSearchInput.removeAttribute('aria-activedescendant');
+    }
   });
 
   if (catalogSearchInput) {
@@ -80,7 +160,10 @@ if (headerSearchInput) {
     });
   }
 
+  headerSearchInput.addEventListener('focus', renderHeaderSuggestions);
+
   headerSearchForm?.addEventListener('submit', event => {
+    if (suggestions) suggestions.hidden = true;
     if (currentPage === 'index.html' && catalogSearchInput) {
       event.preventDefault();
       document.getElementById('packs')?.scrollIntoView({ behavior: 'smooth' });
