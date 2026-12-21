@@ -198,3 +198,26 @@
 @media(max-width:600px){
   .header-search:focus-within .header-search-suggestions{top:calc(100% + 8px);left:auto;right:0;width:min(260px,78vw);max-width:78vw}
 }
+
+
+/* Rich pack previews inside header search suggestions */
+.header-search-suggestions{width:max(100%,310px);padding:7px}
+.header-search-option{display:flex;align-items:center;gap:11px;min-height:62px;padding:8px;border:1px solid transparent}
+.header-search-thumb{position:relative;display:block;flex:0 0 66px;width:66px;height:46px;overflow:hidden;border-radius:3px;border:1px solid rgba(198,162,255,.2);background:#171224}
+.thumb-lighthouse{background:radial-gradient(circle at 72% 25%,rgba(199,159,255,.65),transparent 25%),linear-gradient(155deg,#30213e,#11101a 70%)}
+.thumb-lighthouse:before{content:"";position:absolute;bottom:5px;left:31px;width:10px;height:34px;background:linear-gradient(90deg,#77717e,#e0d9e8,#716b7b);clip-path:polygon(25% 0,75% 0,100% 100%,0 100%)}
+.thumb-lighthouse:after{content:"";position:absolute;bottom:35px;left:32px;width:8px;height:4px;background:#ffe5b1;box-shadow:0 0 10px 4px rgba(255,185,104,.85)}
+.thumb-frontier{background:radial-gradient(circle at 72% 30%,#c9a1dc 0 9px,transparent 10px),linear-gradient(155deg,#4c3561,#252039 65%,#0b0d17)}
+.thumb-frontier:before,.thumb-frontier:after{content:"";position:absolute;bottom:-2px;width:0;height:0;border-left:48px solid transparent;border-right:48px solid transparent}
+.thumb-frontier:before{left:-20px;border-bottom:27px solid #29243b}
+.thumb-frontier:after{right:-30px;border-bottom:20px solid #12121f}
+.header-search-details{display:flex;min-width:0;flex:1;flex-direction:column;gap:5px}
+.header-search-details strong{overflow:hidden;color:#eee5fa;font-size:9px;font-weight:800;letter-spacing:.35px;text-overflow:ellipsis;white-space:nowrap}
+.header-search-details small{color:#9e8bb7;font-size:8px;letter-spacing:.7px}
+.header-search-arrow{margin-left:auto;color:#b88aff;font-size:15px}
+.header-search-option:hover .header-search-thumb,.header-search-option[aria-selected="true"] .header-search-thumb{border-color:rgba(198,162,255,.65)}
+@media(max-width:600px){
+  .header-search-suggestions{width:min(310px,80vw);max-width:80vw}
+  .header-search-thumb{flex-basis:58px;width:58px;height:42px}
+  .header-search-details strong{font-size:8px}
+}
