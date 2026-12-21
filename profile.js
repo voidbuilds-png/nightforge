@@ -32,6 +32,21 @@ const avatar = document.getElementById('avatar');
 const memberId = document.getElementById('memberId');
 const signedInEmail = document.getElementById('signedInEmail');
 const onlineState = document.querySelector('.online-state');
+const developerBadge = document.getElementById('developerBadge');
+const tierEmblem = document.getElementById('tierEmblem');
+const tierName = document.getElementById('tierName');
+const tierStatus = document.getElementById('tierStatus');
+const tierDescription = document.getElementById('tierDescription');
+const membershipState = document.getElementById('membershipState');
+const membershipRenewal = document.getElementById('membershipRenewal');
+
+const membershipLabels = {
+  copper: { name: 'Медь', emblem: 'Cu', status: 'БЕСПЛАТНЫЙ ТАРИФ', description: 'Базовый доступ к платформе NIGHTFORGE.' },
+  iron: { name: 'Железо', emblem: 'Fe', status: 'IRON', description: 'Доступ к авторским сборкам и возможностям тарифа Железо.' },
+  gold: { name: 'Золото', emblem: 'Au', status: 'GOLD', description: 'Расширенный доступ NIGHTFORGE уровня Золото.' },
+  diamond: { name: 'Алмаз', emblem: '◆', status: 'DIAMOND', description: 'Расширенный доступ NIGHTFORGE уровня Алмаз.' },
+  netherite: { name: 'Незерит', emblem: 'N', status: 'NETHERITE', description: 'Полный доступ к возможностям уровня Незерит.' }
+};
 
 async function api(path, options = {}) {
   const response = await fetch(path, {
@@ -76,6 +91,15 @@ function showAccount(user) {
   nicknameInput.value = nickname;
   memberId.textContent = user.id;
   onlineState.textContent = user.email;
+  const isDeveloper = user.role === 'developer';
+  developerBadge.hidden = !isDeveloper;
+  const tier = membershipLabels[user.membershipTier] || membershipLabels.copper;
+  tierEmblem.textContent = tier.emblem;
+  tierName.textContent = tier.name;
+  tierStatus.textContent = user.membershipLifetime ? 'LIFETIME • ВЫДАН РАЗРАБОТЧИКУ' : tier.status;
+  tierDescription.textContent = user.membershipLifetime ? 'Бессрочный доступ к платным возможностям NIGHTFORGE уровня Незерит. Платёж не требуется.' : tier.description;
+  membershipState.textContent = user.membershipLifetime ? 'Бессрочный' : 'Активен';
+  membershipRenewal.textContent = user.membershipLifetime ? 'Нет — Lifetime' : 'Нет';
   setMessage(user.emailVerified ? 'Почта подтверждена.' : 'Аккаунт активен. Подтверждение почты подключим следующим этапом.');
 }
 
