@@ -22,15 +22,26 @@ document.querySelectorAll('[data-nav]').forEach(link => {
 async function loadHeaderAccount() {
   try {
     const response = await fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' });
-    if (!response.ok) return;
+    if (!response.ok) {
+      headerLogin.hidden = false;
+      headerAccount.hidden = true;
+      return;
+    }
     const data = await response.json();
-    if (!data.authenticated || !data.user) return;
-    const label = (data.user.nickname || data.user.email || 'N').trim();
-    headerAvatar.textContent = label.charAt(0).toUpperCase();
-    headerLogin.hidden = true;
-    headerAccount.hidden = false;
+    if (data.authenticated && data.user) {
+      const label = (data.user.nickname || data.user.email || 'N').trim();
+      headerAvatar.textContent = label.charAt(0).toUpperCase();
+      headerLogin.hidden = true;
+      headerAccount.hidden = false;
+    } else {
+      headerLogin.hidden = false;
+      headerAccount.hidden = true;
+    }
   } catch {
-    // Keep the sign-in link visible if the account status cannot be checked.
+    headerLogin.hidden = false;
+    headerAccount.hidden = true;
   }
 }
 loadHeaderAccount();
+
+window.addEventListener('nightforge:account-updated', loadHeaderAccount);
