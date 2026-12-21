@@ -144,3 +144,10 @@
   .pack-bottom{align-items:flex-start;flex-direction:column}
   .pack-cta{align-self:flex-start}
 }
+
+
+.catalog-feedback{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:32px;margin:-7px 0 16px;color:#817a8b;font-size:9px;letter-spacing:.5px}
+.catalog-feedback button{padding:7px 10px;border:1px solid rgba(181,138,255,.25);border-radius:3px;background:rgba(143,85,220,.07);color:#c6a2ff;font:700 8px Manrope;cursor:pointer;transition:background .2s,border-color .2s}
+.catalog-feedback button:hover{background:rgba(143,85,220,.17);border-color:rgba(181,138,255,.55)}
+.catalog-feedback button[hidden]{display:none}
+@media(max-width:600px){.catalog-feedback{margin-top:0}}
