@@ -1,0 +1,18 @@
+[
+  {
+    "number": "01",
+    "type": "DEVLOG",
+    "title": "Начало разработки NIGHTFORGE",
+    "description": "Создаём платформу, на которой будут жить наши будущие сборки.",
+    "state": "ПЕРВЫЙ ЭТАП",
+    "date": "2026-12-21"
+  },
+  {
+    "number": "02",
+    "type": "DEVLOG",
+    "title": "The Silent Lighthouse",
+    "description": "Первая авторская сборка уже формируется.",
+    "state": "В РАБОТЕ",
+    "date": "2026-12-21"
+  }
+]
