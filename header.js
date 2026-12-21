@@ -13,7 +13,7 @@ const currentPage = location.pathname.split('/').pop() || 'index.html';
 const activeNav = currentPage === 'subscriptions.html' ? 'subscriptions'
   : currentPage === 'lighthouse.html' ? 'packs'
   : currentPage === 'update.html' ? 'updates'
-  : currentPage === 'index.html' ? (location.hash === '#packs' ? 'packs' : location.hash === '#updates' ? 'updates' : location.hash === '#about' ? 'about' : 'home')
+  : currentPage === 'index.html' ? ((location.hash === '#packs' || location.hash === '#searchInput') ? 'packs' : location.hash === '#updates' ? 'updates' : location.hash === '#about' ? 'about' : 'home')
   : '';
 document.querySelectorAll('[data-nav]').forEach(link => {
   link.classList.toggle('active', Boolean(activeNav) && link.dataset.nav === activeNav);
