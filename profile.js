@@ -40,6 +40,31 @@ const tierDescription = document.getElementById('tierDescription');
 const membershipState = document.getElementById('membershipState');
 const membershipRenewal = document.getElementById('membershipRenewal');
 
+const accessPanel = document.getElementById('accessPanel');
+const accessLevel = document.getElementById('accessLevel');
+const accessList = document.getElementById('accessList');
+
+const membershipBenefits = {
+  copper: ['Личный аккаунт и профиль NIGHTFORGE', 'Каталог доступных сборок', 'Список друзей', 'Базовая поддержка'],
+  iron: ['Всё из тарифа «Медь»', 'Авторские сборки NIGHTFORGE', 'Установка сборок через лаунчер', 'Обновления и оценки сборок'],
+  gold: ['Всё из тарифа «Железо»', 'Приоритетная поддержка', 'Ранний доступ к проектам', 'Тестовые версии сборок'],
+  diamond: ['Всё из тарифа «Золото»', 'Закрытый чат участников', 'Закрытые новости и дневники разработки'],
+  netherite: ['Всё из тарифа «Алмаз»', 'Совместная игра через лаунчер', 'Игровые комнаты и приглашения друзей', 'Максимальный приоритет поддержки', 'Ранний доступ к функциям лаунчера']
+};
+
+function renderMembershipBenefits(tierKey, lifetime) {
+  const benefits = membershipBenefits[tierKey] || membershipBenefits.copper;
+  accessLevel.textContent = lifetime ? 'LIFETIME' : (membershipLabels[tierKey]?.name || 'МЕДЬ').toUpperCase();
+  accessList.replaceChildren();
+  benefits.forEach(benefit => {
+    const item = document.createElement('li');
+    item.textContent = benefit;
+    accessList.appendChild(item);
+  });
+  accessPanel.hidden = false;
+}
+
+
 const membershipLabels = {
   copper: { name: 'Медь', emblem: 'Cu', status: 'БЕСПЛАТНЫЙ ТАРИФ', description: 'Базовый доступ к платформе NIGHTFORGE.' },
   iron: { name: 'Железо', emblem: 'Fe', status: 'IRON', description: 'Доступ к авторским сборкам и возможностям тарифа Железо.' },
@@ -83,6 +108,7 @@ function showAccount(user) {
   registerForm.hidden = true;
   signedInPanel.hidden = false;
   profileGrid.hidden = false;
+  renderMembershipBenefits(user.membershipTier, Boolean(user.membershipLifetime));
   prototypeNote.hidden = false;
   accountStatus.textContent = 'АККАУНТ АКТИВЕН';
   signedInEmail.textContent = user.email;
@@ -109,6 +135,7 @@ function showSignedOut() {
   authTabs.forEach(button => button.hidden = false);
   signedInPanel.hidden = true;
   profileGrid.hidden = true;
+  accessPanel.hidden = true;
   accountStatus.textContent = 'ТРЕБУЕТСЯ ВХОД';
   showAuthTab('login');
 }
