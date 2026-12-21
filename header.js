@@ -23,6 +23,11 @@ document.querySelectorAll('[data-nav]').forEach(link => {
 });
 
 async function loadHeaderAccount() {
+  if (location.protocol === 'file:') {
+    headerLogin.hidden = false;
+    headerAccount.hidden = true;
+    return;
+  }
   try {
     const response = await fetch('/api/me', { credentials: 'same-origin', cache: 'no-store' });
     if (!response.ok) {
