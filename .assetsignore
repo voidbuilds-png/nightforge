@@ -1,0 +1,7 @@
+worker.js
+wrangler.jsonc
+migrations/
+.assetsignore
+.git/
+.wrangler/
+.dev.vars*
