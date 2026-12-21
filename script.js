@@ -77,7 +77,10 @@ function renderUpdates(items) {
 
     const content = document.createElement('div');
     const title = document.createElement('h3');
-    title.textContent = item.title || 'Обновление NIGHTFORGE';
+    const titleLink = document.createElement('a');
+    titleLink.href = `update.html?id=${encodeURIComponent(item.id || '')}`;
+    titleLink.textContent = item.title || 'Обновление NIGHTFORGE';
+    title.append(titleLink);
     const description = document.createElement('p');
     description.textContent = item.description || '';
     content.append(title, description);
