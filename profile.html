@@ -72,7 +72,7 @@
         <div class="card-eyebrow">ТВОЙ ПРОФИЛЬ</div>
         <div class="identity-main">
           <div class="avatar" id="avatar">P</div>
-          <div><h2 id="profileName">Player</h2><span class="online-state"><i></i> Аккаунт создан</span></div>
+          <div><h2 id="profileName">Player</h2><span class="developer-badge" id="developerBadge" hidden><span>&lt;/&gt;</span> DEVELOPER</span><span class="online-state"><i></i> Аккаунт создан</span></div>
         </div>
         <form id="nicknameForm" class="nickname-form">
           <label for="nicknameInput">Игровой никнейм</label>
@@ -85,9 +85,9 @@
 
       <article class="dashboard-card membership-card">
         <div class="card-eyebrow">ТЕКУЩИЙ УРОВЕНЬ</div>
-        <div class="membership-tier"><span class="tier-emblem">Cu</span><div><h2>Медь</h2><span class="tier-status">БЕСПЛАТНЫЙ ТАРИФ</span></div></div>
-        <p>Сейчас у тебя базовый доступ к платформе NIGHTFORGE.</p>
-        <div class="membership-details"><div><span>Статус</span><strong>Активен</strong></div><div><span>Следующее списание</span><strong>Нет</strong></div></div>
+        <div class="membership-tier"><span class="tier-emblem" id="tierEmblem">Cu</span><div><h2 id="tierName">Медь</h2><span class="tier-status" id="tierStatus">БЕСПЛАТНЫЙ ТАРИФ</span></div></div>
+        <p id="tierDescription">Сейчас у тебя базовый доступ к платформе NIGHTFORGE.</p>
+        <div class="membership-details"><div><span>Статус</span><strong id="membershipState">Активен</strong></div><div><span>Следующее списание</span><strong id="membershipRenewal">Нет</strong></div></div>
         <a class="dashboard-action" href="subscriptions.html">Посмотреть тарифы <span>↗</span></a>
       </article>
 
