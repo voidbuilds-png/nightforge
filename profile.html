@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080d">
+  <meta name="description" content="Личный кабинет участника NIGHTFORGE.">
+  <title>Личный кабинет — NIGHTFORGE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body class="profile-page">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark"><span>N</span></span><span>NIGHT<span class="brand-accent">FORGE</span></span></a>
+    <nav class="nav" id="nav">
+      <a href="index.html#home">Главная</a>
+      <a href="index.html#packs">Сборки</a>
+      <a href="subscriptions.html">Подписки</a>
+      <a class="active" href="profile.html">Личный кабинет</a>
+      <a href="index.html#updates">Обновления</a>
+    </nav>
+    <a class="header-button" href="subscriptions.html">Тарифы <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+  </header>
+
+  <main class="profile-main">
+    <div class="profile-heading">
+      <div><div class="eyebrow"><span class="pulse"></span> MEMBER AREA</div><h1>ЛИЧНЫЙ <span>КАБИНЕТ</span></h1><p>Управляй профилем и следи за своим статусом в NIGHTFORGE.</p></div>
+      <span class="demo-label">ДЕМО-РЕЖИМ</span>
+    </div>
+
+    <section class="profile-grid">
+      <article class="dashboard-card identity-card">
+        <div class="card-eyebrow">ТВОЙ ПРОФИЛЬ</div>
+        <div class="identity-main">
+          <div class="avatar" id="avatar">P</div>
+          <div><h2 id="profileName">Player</h2><span class="online-state"><i></i> Аккаунт создан</span></div>
+        </div>
+        <form id="nicknameForm" class="nickname-form">
+          <label for="nicknameInput">Игровой никнейм</label>
+          <div class="nickname-controls"><input id="nicknameInput" maxlength="16" minlength="3" pattern="[A-Za-z0-9_]{3,16}" value="Player" required><button type="submit">Сохранить</button></div>
+          <small>3–16 символов: латинские буквы, цифры и _</small>
+          <p class="form-message" id="nicknameMessage" aria-live="polite"></p>
+        </form>
+        <div class="profile-meta"><span>ID участника</span><strong>Будет присвоен после регистрации</strong></div>
+      </article>
+
+      <article class="dashboard-card membership-card">
+        <div class="card-eyebrow">ТЕКУЩИЙ УРОВЕНЬ</div>
+        <div class="membership-tier"><span class="tier-emblem">Cu</span><div><h2>Медь</h2><span class="tier-status">БЕСПЛАТНЫЙ ТАРИФ</span></div></div>
+        <p>Сейчас у тебя базовый доступ к платформе NIGHTFORGE.</p>
+        <div class="membership-details"><div><span>Статус</span><strong>Активен</strong></div><div><span>Следующее списание</span><strong>Нет</strong></div></div>
+        <a class="dashboard-action" href="subscriptions.html">Посмотреть тарифы <span>↗</span></a>
+      </article>
+
+      <article class="dashboard-card activity-card">
+        <div class="card-eyebrow">ИСТОРИЯ ПЛАТЕЖЕЙ</div>
+        <div class="empty-icon">₽</div>
+        <h2>Пока нет платежей</h2>
+        <p>Когда появятся покупки или подписки, здесь будет отображаться история операций.</p>
+        <span class="muted-status">ПЛАТЁЖНАЯ СИСТЕМА НЕ ПОДКЛЮЧЕНА</span>
+      </article>
+
+      <article class="dashboard-card friends-card">
+        <div class="card-eyebrow">ДРУЗЬЯ</div>
+        <div class="friends-empty"><span class="friends-symbol">◎</span><div><h2>Твоя команда начинается здесь</h2><p>Список друзей и совместная игра появятся после запуска аккаунтов и лаунчера.</p></div></div>
+        <button class="dashboard-action disabled-action" type="button" disabled>Скоро в NIGHTFORGE</button>
+      </article>
+    </section>
+
+    <div class="prototype-note"><strong>Важно:</strong> это демонстрационный кабинет. Никнейм сохраняется только в браузере на этом устройстве. Регистрация, вход, реальные подписки, платежи и синхронизация между устройствами пока не работают.</div>
+  </main>
+
+  <footer class="footer"><a class="brand" href="index.html"><span class="brand-mark"><span>N</span></span><span>NIGHT<span class="brand-accent">FORGE</span></span></a><span>НЕЗАВИСИМЫЙ ПРОЕКТ ДЛЯ ЛЮБИТЕЛЕЙ MINECRAFT</span><span>© 2026 NIGHTFORGE</span><p class="disclaimer">Minecraft является товарным знаком Mojang Studios. NIGHTFORGE — независимый фанатский проект и не связан с Mojang или Microsoft.</p></footer>
+  <script src="profile.js"></script>
+</body>
+</html>
