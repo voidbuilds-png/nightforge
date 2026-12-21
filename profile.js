@@ -30,6 +30,7 @@ const nicknameInput = document.getElementById('nicknameInput');
 const profileName = document.getElementById('profileName');
 const avatar = document.getElementById('avatar');
 const memberId = document.getElementById('memberId');
+const memberSince = document.getElementById('memberSince');
 const signedInEmail = document.getElementById('signedInEmail');
 const onlineState = document.querySelector('.online-state');
 const developerBadge = document.getElementById('developerBadge');
@@ -117,6 +118,7 @@ function showAccount(user) {
   avatar.textContent = (nickname || user.email).charAt(0).toUpperCase();
   nicknameInput.value = nickname;
   memberId.textContent = user.id;
+  memberSince.textContent = user.createdAt ? new Date(user.createdAt).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }) : '—';
   onlineState.textContent = user.email;
   const isDeveloper = user.role === 'developer';
   developerBadge.hidden = !isDeveloper;
@@ -165,7 +167,8 @@ loginForm.addEventListener('submit', async event => {
       })
     });
     loginForm.reset();
-    showAccount(data.user);
+    const account = await api('/api/me');
+    showAccount(account.user);
   } catch (error) {
     setMessage(error.message, true);
   } finally {
@@ -188,7 +191,8 @@ registerForm.addEventListener('submit', async event => {
       })
     });
     registerForm.reset();
-    showAccount(data.user);
+    const account = await api('/api/me');
+    showAccount(account.user);
   } catch (error) {
     setMessage(error.message, true);
   } finally {
