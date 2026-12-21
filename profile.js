@@ -59,6 +59,9 @@ const membershipLabels = {
 };
 
 async function api(path, options = {}) {
+  if (location.protocol === 'file:') {
+    throw new Error('Открой NIGHTFORGE через опубликованный сайт: https://nightforge.fleenso.workers.dev/');
+  }
   const response = await fetch(path, {
     credentials: 'same-origin',
     cache: 'no-store',
