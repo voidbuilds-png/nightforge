@@ -27,12 +27,21 @@ filters.addEventListener('click', event => {
   filters.querySelectorAll('.filter').forEach(item => item.classList.toggle('active', item === button));
   updateCards();
 });
-document.getElementById('menuToggle').addEventListener('click', () => {
-  document.getElementById('nav').classList.toggle('open');
+const menuToggle = document.getElementById('menuToggle');
+const nav = document.getElementById('nav');
+function closeMenu() {
+  nav.classList.remove('open');
+  menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Открыть меню');
+  menuToggle.textContent = '☰';
+}
+menuToggle.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  menuToggle.textContent = isOpen ? '✕' : '☰';
 });
-document.querySelectorAll('.nav a').forEach(link => link.addEventListener('click', () => {
-  document.getElementById('nav').classList.remove('open');
-}));
+nav.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
 
 genreFilters.addEventListener('click', event => {
   const button = event.target.closest('button[data-genre]');
