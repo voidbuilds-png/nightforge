@@ -167,6 +167,32 @@ nicknameForm.addEventListener('submit', async event => {
   }
 });
 
+document.getElementById('passwordChangeForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector('button[type="submit"]');
+  const currentPassword = document.getElementById('currentPassword').value;
+  const newPassword = document.getElementById('newPassword').value;
+  if (newPassword.length < 10 || newPassword.length > 128) {
+    setMessage('Новый пароль должен содержать от 10 до 128 символов.', true);
+    return;
+  }
+  button.disabled = true;
+  setMessage('Изменяем пароль…');
+  try {
+    const data = await api('/api/password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword, newPassword })
+    });
+    form.reset();
+    setMessage(data.message);
+  } catch (error) {
+    setMessage(error.message, true);
+  } finally {
+    button.disabled = false;
+  }
+});
+
 document.getElementById('logoutButton').addEventListener('click', async () => {
   try {
     await api('/api/logout', { method: 'POST', body: '{}' });
