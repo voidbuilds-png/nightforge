@@ -24,24 +24,26 @@ function syncFilterButtons() {
   });
 }
 
+function normalizeSearch(value) {
+  return value
+    .toLocaleLowerCase()
+    .normalize('NFD')
+    .replace(/[\\u0300-\\u036f]/g, '');
+}
+
 function updateCards() {
-  const query = searchInput.value.trim().toLowerCase();
+  const query = normalizeSearch(searchInput.value.trim());
   let visible = 0;
   cards.forEach(card => {
     const matchesFilter = activeFilter === 'all' || card.dataset.status === activeFilter;
     const matchesGenre = activeGenre === 'all' || card.dataset.genre === activeGenre;
-    const normalizeSearch = value => value
-      .toLocaleLowerCase()
-      .normalize('NFD')
-      .replace(/[\\u0300-\\u036f]/g, '');
-    const normalizedQuery = normalizeSearch(query);
     const title = normalizeSearch(card.querySelector('h3')?.textContent || '');
     const searchWords = normalizeSearch(card.dataset.search || '').split(/\\s+/).filter(Boolean);
     const titleWords = title.split(/\\s+/).filter(Boolean);
-    const matchesSearch = !normalizedQuery ||
-      title.startsWith(normalizedQuery) ||
-      titleWords.some(word => word.startsWith(normalizedQuery)) ||
-      searchWords.some(word => word.startsWith(normalizedQuery));
+    const matchesSearch = !query ||
+      title.startsWith(query) ||
+      titleWords.some(word => word.startsWith(query)) ||
+      searchWords.some(word => word.startsWith(query));
     const show = matchesFilter && matchesGenre && matchesSearch;
     card.hidden = !show;
     if (show) visible++;
