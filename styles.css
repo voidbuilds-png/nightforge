@@ -159,3 +159,10 @@
 
 /* Видимый фокус для управления с клавиатуры */
 :where(a,button,input,textarea,select):focus-visible{outline:2px solid #c6a2ff;outline-offset:3px}
+
+
+@media(max-width:380px){
+  .topbar,.topbar.is-scrolled{gap:6px;padding-left:4%;padding-right:4%}
+  .topbar .header-search{width:34px;min-width:34px;padding:0;font-size:0}
+  .topbar .header-search>span{font-size:20px}
+}
