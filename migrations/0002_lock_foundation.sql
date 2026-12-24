@@ -68,3 +68,19 @@ CREATE INDEX IF NOT EXISTS idx_lock_audit_user_time
   ON lock_audit_events(user_id, created_at);
 CREATE INDEX IF NOT EXISTS idx_lock_audit_event_time
   ON lock_audit_events(event_type, created_at);
+
+
+-- Short-lived, single-use challenges prevent replay of device signatures.
+CREATE TABLE IF NOT EXISTS lock_challenges (
+  id TEXT PRIMARY KEY NOT NULL,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  challenge_hash TEXT NOT NULL UNIQUE,
+  public_key_hash TEXT NOT NULL,
+  purpose TEXT NOT NULL
+    CHECK (purpose IN ('device_enroll', 'device_replace', 'launch_authorize', 'heartbeat')),
+  expires_at TEXT NOT NULL,
+  consumed_at TEXT,
+  created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE INDEX IF NOT EXISTS idx_lock_challenges_user_expiry
+  ON lock_challenges(user_id, expires_at);
